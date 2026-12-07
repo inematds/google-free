@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Gera capa, banners (live/grade x PT/EN/ES) e fotos de perfil do guia, em paralelo, pelo Codex image_gen.
+R=~/projetos/google-free; G=~/.claude/skills/projetos-landing-guia/assets/gerar-banner.sh; L=$R/guia/assets/gerar.log
+: > $L
+SIDES="uma placa de vídeo (GPU) brilhante flutuando sobre uma nuvem, ligada por um feixe de luz a um notebook aberto com um terminal; luz de estúdio com contraluz, azul e verde vivos, sem logotipos"
+node ~/.claude/skills/capa-inema/assets/gerar-capa.cjs --repo $R --title "Seu plano já tem GPU" --cat "Agentes" --save-raw $R/guia/assets/hero.png --gerador auto >>$L 2>&1 &
+b(){ bash $G --repo $R "$@" --sides "$SIDES" >>$L 2>&1; }
+b --title "SEU PLANO JÁ TEM GPU" --destaque "GPU" --sub "O Colab do plano Google AI, usado pelo seu agente" --line "Modelo aberto, Blender e transcrição na GPU do Google, sem pagar a mais" --tiles "O que vem no plano,Como o agente usa,Modelo aberto privado,Render do Blender,Transcrição em lote,Quanto gastou" &
+b --title "SEU PLANO JÁ TEM GPU" --destaque "GPU" --sub "O Colab do plano Google AI, usado pelo seu agente: modelo aberto, render e transcrição" --line "Sem pagar a mais" --tiles "O que vem no plano,Como o agente usa,Modelo aberto privado,Render do Blender,Transcrição em lote,Quanto gastou" --estilo grade --saida banner-grade &
+b --lang en --saida banner-en --title "YOUR PLAN HAS A GPU" --destaque "GPU" --sub "The Colab in your Google AI plan, used by your agent" --line "Open model, Blender and transcription on Google's GPU, at no extra cost" --tiles "What the plan includes,How the agent uses it,Private open model,Blender render,Batch transcription,What it cost" &
+b --lang en --saida banner-grade-en --estilo grade --title "YOUR PLAN HAS A GPU" --destaque "GPU" --sub "The Colab in your Google AI plan, used by your agent: open model, render and transcription" --line "At no extra cost" --tiles "What the plan includes,How the agent uses it,Private open model,Blender render,Batch transcription,What it cost" &
+b --lang es --saida banner-es --title "TU PLAN YA TIENE GPU" --destaque "GPU" --sub "El Colab de tu plan Google AI, usado por tu agente" --line "Modelo abierto, Blender y transcripción en la GPU de Google, sin pagar más" --tiles "Qué trae el plan,Cómo lo usa el agente,Modelo abierto privado,Render de Blender,Transcripción en lote,Cuánto costó" &
+b --lang es --saida banner-grade-es --estilo grade --title "TU PLAN YA TIENE GPU" --destaque "GPU" --sub "El Colab de tu plan Google AI, usado por tu agente: modelo abierto, render y transcripción" --line "Sin pagar más" --tiles "Qué trae el plan,Cómo lo usa el agente,Modelo abierto privado,Render de Blender,Transcripción en lote,Cuánto costó" &
+q(){ ( cd $R && printf '%s' "Use a ferramenta image_gen para gerar UMA imagem 3:2 (paisagem) e salve como guia/assets/$1.png. Cena: $2. Estilo publicidade de impacto: herói nítido, luz de estúdio com contraluz, cor viva, amarelo só como acento; nunca banho âmbar/sépia. NENHUM texto, letra, número ou logotipo na imagem. Só gere e salve o arquivo." | timeout 600 codex exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox >>$L 2>&1 ) && [ -s $R/guia/assets/$1.png ] && ffmpeg -y -loglevel error -i $R/guia/assets/$1.png -vf scale=760:-1 -q:v 4 $R/guia/assets/$1.jpg && rm $R/guia/assets/$1.png; }
+q quem-privado "uma pessoa num escritório em casa conversa com um assistente de IA num notebook simples, um cadeado brilhante discreto ao lado da tela, sensação de privacidade" &
+q quem-3d "uma artista 3D diante de um monitor mostrando o render de uma cafeteria moderna, notebook fino sem ventoinha barulhenta" &
+q quem-aula "um professor com fone de ouvido organiza uma pasta de gravações de aulas e podcasts, legendas aparecendo como faixas coloridas na tela" &
+wait
+echo "FIM" >> $L

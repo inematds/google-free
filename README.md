@@ -1,23 +1,84 @@
 # google-free — a GPU do Colab que já vem no seu plano, usada pelo seu agente
 
-Quem assina um plano Google AI (AI Pro, AI Ultra) recebe unidades de computação do Google Colab todo mês, sem pagar nada a mais. O Colab também tem um nível grátis, com limites. Este kit mostra três usos práticos dessa GPU na nuvem, com scripts testados:
+[![Seu plano já tem GPU](guia/assets/banner.jpg)](https://inematds.github.io/google-free/guia/)
 
-| Caso | Script | Medido no Colab Pro (07/12/2026) |
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
+
+## O que é
+
+Quem assina o plano Google AI (AI Pro ou Ultra) recebe todo mês unidades do Google Colab para usar uma GPU (placa de vídeo) na nuvem, sem pagar nada a mais. O Colab também tem um nível grátis, com limites. Este kit liga o seu agente de IA (Claude Code ou Gemini CLI) ao Colab pelo conector oficial do Google e traz três trabalhos pesados testados: um modelo de IA aberto e privado, um render do Blender e uma transcrição em lote. Você precisa da conta Google e de uma aba do Colab aberta; não precisa programar.
+
+- 📖 **Guia (landing + como começar):** https://inematds.github.io/google-free/guia/
+- 🛠️ **Construir do zero (playbook):** [PLAYBOOK.md](PLAYBOOK.md)
+- 🎬 Vídeo: em produção.
+
+## Para começar, cole este pedido na sua IA
+
+Abra o Claude Code ou o Gemini CLI numa pasta e cole:
+
+```text
+Leia o repositório https://github.com/inematds/google-free (o README e a pasta casos). Depois me pergunte qual trabalho pesado eu quero rodar na GPU do Google Colab (modelo de IA aberto, render do Blender, transcrição de uma pasta de áudios ou outro) e me explique em linguagem simples o que vai acontecer e quanto das minhas unidades do plano isso deve gastar. Não instale nem mude nada antes do meu sim. Com o meu sim: configure o Colab MCP oficial do Google (github.com/googlecolab/colab-mcp) neste agente, me peça para abrir um caderno do Colab com GPU no navegador, rode o caso escolhido a partir dos programas do kit, adapte para os meus arquivos, salve o resultado onde eu não perca (baixar ou Google Drive) e me lembre de desligar o ambiente no fim.
+```
+
+## Os três casos (medidos em 07/12/2026, conta Colab Pro)
+
+| Caso | Programa | Medido |
 |---|---|---|
-| Modelo aberto privado (Ollama) | `casos/caso3_modelo_aberto.py` | T4: qwen2.5:14b a 17,7 tokens/s, 9,2 GB de VRAM |
-| Render do Blender na GPU | `casos/caso2_blender.py` | T4: 48 quadros 1280x720, 64 amostras, 21,3 s/quadro · L4: 24 quadros, 32 amostras, 3,9 s/quadro |
-| Transcrição em lote (Whisper) | `casos/caso1_transcrever.py` | L4: 16,8 s de áudio em 2,7 s (large-v3) |
+| Modelo aberto privado (Ollama + qwen2.5:14b) | `casos/caso1_modelo_aberto.py` | T4: 17,7 tokens/s, 9,2 GB de VRAM, download de ~102 s |
+| Render do Blender na GPU (Cycles) | `casos/caso2_blender.py` | T4: 48 quadros 1280x720, 64 amostras, 21,3 s/quadro · L4: 24 quadros, 32 amostras, 3,9 s/quadro |
+| Transcrição em lote (Whisper large-v3) | `casos/caso3_transcrever.py` | L4: 16,8 s de áudio em 2,7 s, modelo carregado em 3,5 s |
 
-## Rodar no Colab (uma célula por caso)
+**Custo medido:** os três casos, com erros e repetições, gastaram 1,25 das 600 unidades da conta (T4 ~1,32 unidade/h, L4 ~2,73/h no painel; a taxa muda com a procura). O Google não publica a taxa de cada placa.
 
-Ambiente de execução → Alterar o tipo → uma GPU (T4 serve). Depois:
+---
+
+## O processo, do início ao fim
+
+| # | Passo | Comando | Quem |
+|---|---|---|---|
+| 1 | Pegar o kit | `git clone https://github.com/inematds/google-free` | 🧠 você |
+| 2 | Conferir os programas | `bash tools/conferir.sh` → `conferir: ok` | ⚙️ script |
+| 3 | Ligar o conector no agente | `claude mcp add --scope project colab-mcp -- uvx git+https://github.com/googlecolab/colab-mcp` | 🧠 você |
+| 4 | Abrir o Colab com GPU | Ambiente de execução → Alterar o tipo → GPU (T4/L4) | 🧠 você |
+| 5 | Rodar o caso | o agente conecta (`open_colab_browser_connection`) e roda `!wget … casos/<caso>.py && python caso.py` | 🤖 agente |
+| 6 | Guardar e desligar | `files.download(...)` → Desconectar e excluir ambiente | 🧠 você |
+
+O passo a passo completo, com a conferência de cada passo, está no [PLAYBOOK.md](PLAYBOOK.md).
+
+## Instalação técnica
+
+**Pré-requisitos:** conta Google com plano AI Pro/Ultra (ou Colab grátis), navegador com o Colab logado, [`uv`](https://docs.astral.sh/uv/) (`pip install uv`), Claude Code ou Gemini CLI.
+
+**Colab MCP no Gemini CLI** (`~/.gemini/settings.json`, em `"mcpServers"`), conforme o README oficial:
+
+```json
+"colab-mcp": { "command": "uvx", "args": ["git+https://github.com/googlecolab/colab-mcp"], "timeout": 30000 }
+```
+
+O conector roda no seu computador, abre um WebSocket local que só aceita o Colab e precisa da aba do Colab aberta: não trabalha em segundo plano.
+
+**Rodar um caso direto no Colab, sem agente** (uma célula):
 
 ```
-!wget -q https://raw.githubusercontent.com/inematds/google-free/main/casos/caso3_modelo_aberto.py && python caso3_modelo_aberto.py
+!wget -q -O caso.py https://raw.githubusercontent.com/inematds/google-free/main/casos/caso1_modelo_aberto.py && python caso.py
 ```
 
-Troque o nome do arquivo para os outros casos. O disco do Colab é temporário: baixe o que quiser guardar antes de desligar.
+Argumentos: `caso3 [entrada=/content/entrada] [saida=/content/prontos] [modelo=large-v3]` · `caso2 [quadros=48] [amostras=64]` · `caso1 [modelo=qwen2.5:14b]`. Cada caso imprime, na última linha, um JSON com o resultado.
 
-Custo medido: os três casos, com erros e repetições, gastaram 1,25 das 600 unidades da conta (T4 ~1,32 unidade/h, L4 ~2,73/h no painel; a taxa muda com a procura). Se a GPU escolhida estiver esgotada, troque o tipo (T4 ↔ L4).
+**Arquivos:**
 
-Guia completo, PLAYBOOK e o uso pelo Colab MCP (Claude Code, Gemini CLI): em construção.
+| Arquivo | Para quê |
+|---|---|
+| `casos/caso3_transcrever.py` | pasta de áudios/vídeos → `.srt`; sem arquivos, gera 3 falas de teste (espeak-ng). Decodifica com ffmpeg e instala o cuBLAS/cuDNN do CUDA 12 (o Colab de dez/2026 traz outro CUDA) |
+| `casos/caso2_blender.py` | baixa o Blender 4.2.3, monta a cafeteria por código, renderiza com Cycles (OPTIX/CUDA) e junta em `/content/render/cafe.mp4` |
+| `casos/caso1_modelo_aberto.py` | instala o Ollama, baixa o modelo e mede tokens/s pela API local |
+| `tools/conferir.sh` | suíte local: compila os casos, confere README/PLAYBOOK/guia, imagens e placeholders |
+| `guia/` | a página landing + guia (PT, `en/`, `es/`) |
+
+**Testes:** `bash tools/conferir.sh` cobre: os três programas compilam e imprimem o JSON de resultado; os 3 READMEs, o PLAYBOOK e o guia nos 3 idiomas existem; nenhuma imagem do guia falta; nenhum placeholder solto. A GPU só se testa no Colab (números acima).
+
+**Cuidados:** o disco do Colab some quando a sessão fecha (baixe antes); a placa escolhida pode esgotar (troque T4 ↔ L4); desligue o ambiente no fim para parar de gastar unidade.
+
+## Licença
+
+MIT ([LICENSE](LICENSE)). Os programas baixam, dentro do Colab, software de terceiros com licenças próprias (Ollama, Blender, faster-whisper, modelos abertos).

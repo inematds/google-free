@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Caso 3 — modelo aberto privado na GPU do Colab (Ollama).
+"""Caso 1 — modelo aberto privado na GPU do Colab (Ollama).
 
 Instala o Ollama na máquina do Colab, baixa MODELO e conversa com ele pela API local
-(nada sai para um serviço de IA de terceiros). Mede tokens por segundo.
-Uso no Colab:  !python caso3_modelo_aberto.py [modelo]
+(a conversa não vai para a API de nenhuma empresa de IA). Mede tokens por segundo.
+Uso no Colab:  !python caso1_modelo_aberto.py [modelo]
 """
 import json, subprocess, sys, time, urllib.request
 

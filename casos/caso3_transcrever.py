@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Caso 1 — transcrição em lote na GPU do Colab.
+"""Caso 3 — transcrição em lote na GPU do Colab.
 
 Coloque áudios/vídeos em ENTRADA (padrão /content/entrada; no Drive: /content/drive/MyDrive/entrada)
 e as legendas .srt saem em SAIDA. Sem arquivos, gera 3 falas de teste com espeak-ng.
-Uso no Colab:  !python caso1_transcrever.py [entrada] [saida] [modelo]
+Uso no Colab:  !python caso3_transcrever.py [entrada] [saida] [modelo]
 """
 import json, pathlib, subprocess, sys, time
 
@@ -12,7 +12,7 @@ SAIDA = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else "/content/prontos")
 MODELO = sys.argv[3] if len(sys.argv) > 3 else "large-v3"
 EXT = {".mp3", ".wav", ".m4a", ".mp4", ".mov", ".mkv", ".webm", ".ogg", ".flac"}
 
-if not __import__("os").environ.get("CASO1_LIBS"):
+if not __import__("os").environ.get("CASO3_LIBS"):
     # O faster-whisper (CTranslate2) pede o cuBLAS/cuDNN do CUDA 12; o Colab (dez/2026) traz outra versão.
     # Instala as bibliotecas cu12 pelo pip e reinicia o script com elas no LD_LIBRARY_PATH.
     import os
@@ -20,7 +20,7 @@ if not __import__("os").environ.get("CASO1_LIBS"):
                     "nvidia-cublas-cu12", "nvidia-cudnn-cu12==9.*"], check=True)
     import nvidia.cublas.lib, nvidia.cudnn.lib
     libs = [list(nvidia.cublas.lib.__path__)[0], list(nvidia.cudnn.lib.__path__)[0]]
-    env = dict(os.environ, CASO1_LIBS="1",
+    env = dict(os.environ, CASO3_LIBS="1",
                LD_LIBRARY_PATH=":".join(libs + [os.environ.get("LD_LIBRARY_PATH", "")]))
     os.execve(sys.executable, [sys.executable] + sys.argv, env)
 ENTRADA.mkdir(parents=True, exist_ok=True)
