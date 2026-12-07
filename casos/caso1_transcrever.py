@@ -12,7 +12,7 @@ SAIDA = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else "/content/prontos")
 MODELO = sys.argv[3] if len(sys.argv) > 3 else "large-v3"
 EXT = {".mp3", ".wav", ".m4a", ".mp4", ".mov", ".mkv", ".webm", ".ogg", ".flac"}
 
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "faster-whisper", "av"], check=True)  # o av do Colab é antigo: atualizar junto
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "faster-whisper"], check=True)
 ENTRADA.mkdir(parents=True, exist_ok=True)
 SAIDA.mkdir(parents=True, exist_ok=True)
 if not any(p.suffix.lower() in EXT for p in ENTRADA.iterdir()):
@@ -23,7 +23,16 @@ if not any(p.suffix.lower() in EXT for p in ENTRADA.iterdir()):
     for i, f in enumerate(falas, 1):
         subprocess.run(["espeak-ng", "-v", "pt-br", "-s", "150", "-w", str(ENTRADA / f"teste{i}.wav"), f], check=True)
 
+import numpy as np  # noqa: E402
 from faster_whisper import WhisperModel  # noqa: E402
+
+
+def audio_16k(arq):
+    """Decodifica com o ffmpeg (16 kHz, mono). O decodificador interno usa o PyAV, e a versão do PyAV
+    que vem no Colab (dez/2026) recusa o parâmetro metadata_errors do faster-whisper."""
+    bruto = subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", str(arq), "-f", "s16le",
+                            "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(bruto, np.int16).astype(np.float32) / 32768.0
 
 t0 = time.time()
 modelo = WhisperModel(MODELO, device="cuda", compute_type="float16")
@@ -39,7 +48,7 @@ def ts(s):
 feitos, audio_total = [], 0.0
 t1 = time.time()
 for arq in sorted(p for p in ENTRADA.iterdir() if p.suffix.lower() in EXT):
-    segs, info = modelo.transcribe(str(arq), language="pt", vad_filter=True)
+    segs, info = modelo.transcribe(audio_16k(arq), language="pt", vad_filter=True)
     linhas = []
     for i, s in enumerate(segs, 1):
         linhas += [str(i), f"{ts(s.start)} --> {ts(s.end)}", s.text.strip(), ""]
