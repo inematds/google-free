@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Caso 1 — transcrição em lote na GPU do Colab.
+
+Coloque áudios/vídeos em ENTRADA (padrão /content/entrada; no Drive: /content/drive/MyDrive/entrada)
+e as legendas .srt saem em SAIDA. Sem arquivos, gera 3 falas de teste com espeak-ng.
+Uso no Colab:  !python caso1_transcrever.py [entrada] [saida] [modelo]
+"""
+import json, pathlib, subprocess, sys, time
+
+ENTRADA = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/content/entrada")
+SAIDA = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else "/content/prontos")
+MODELO = sys.argv[3] if len(sys.argv) > 3 else "large-v3"
+EXT = {".mp3", ".wav", ".m4a", ".mp4", ".mov", ".mkv", ".webm", ".ogg", ".flac"}
+
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "faster-whisper", "av"], check=True)  # o av do Colab é antigo: atualizar junto
+ENTRADA.mkdir(parents=True, exist_ok=True)
+SAIDA.mkdir(parents=True, exist_ok=True)
+if not any(p.suffix.lower() in EXT for p in ENTRADA.iterdir()):
+    subprocess.run("apt-get -qq install -y espeak-ng > /dev/null", shell=True, check=True)
+    falas = ["Hoje eu vou mostrar como usar a placa de vídeo do Colab a partir do seu agente.",
+             "As unidades de computação já vêm no plano que você paga, sem custo extra.",
+             "Coloque as gravações numa pasta e as legendas saem prontas em outra pasta."]
+    for i, f in enumerate(falas, 1):
+        subprocess.run(["espeak-ng", "-v", "pt-br", "-s", "150", "-w", str(ENTRADA / f"teste{i}.wav"), f], check=True)
+
+from faster_whisper import WhisperModel  # noqa: E402
+
+t0 = time.time()
+modelo = WhisperModel(MODELO, device="cuda", compute_type="float16")
+carga = time.time() - t0
+
+
+def ts(s):
+    h, r = divmod(s, 3600)
+    m, s = divmod(r, 60)
+    return f"{int(h):02d}:{int(m):02d}:{s:06.3f}".replace(".", ",")
+
+
+feitos, audio_total = [], 0.0
+t1 = time.time()
+for arq in sorted(p for p in ENTRADA.iterdir() if p.suffix.lower() in EXT):
+    segs, info = modelo.transcribe(str(arq), language="pt", vad_filter=True)
+    linhas = []
+    for i, s in enumerate(segs, 1):
+        linhas += [str(i), f"{ts(s.start)} --> {ts(s.end)}", s.text.strip(), ""]
+    (SAIDA / (arq.stem + ".srt")).write_text("\n".join(linhas), encoding="utf-8")
+    audio_total += info.duration
+    feitos.append(arq.name)
+    print(f"ok {arq.name} ({info.duration:.1f} s de áudio)")
+    print("   ", " ".join(l for l in linhas[2::4]))
+gpu = subprocess.run(["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"], capture_output=True, text=True).stdout.strip()
+print(json.dumps({"caso": "transcricao", "gpu": gpu, "modelo": MODELO, "arquivos": len(feitos),
+                  "audio_s": round(audio_total, 1), "carga_modelo_s": round(carga, 1),
+                  "transcricao_s": round(time.time() - t1, 1), "saida": str(SAIDA)}, ensure_ascii=False))
