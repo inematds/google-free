@@ -12,7 +12,17 @@ SAIDA = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else "/content/prontos")
 MODELO = sys.argv[3] if len(sys.argv) > 3 else "large-v3"
 EXT = {".mp3", ".wav", ".m4a", ".mp4", ".mov", ".mkv", ".webm", ".ogg", ".flac"}
 
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "faster-whisper"], check=True)
+if not __import__("os").environ.get("CASO1_LIBS"):
+    # O faster-whisper (CTranslate2) pede o cuBLAS/cuDNN do CUDA 12; o Colab (dez/2026) traz outra versão.
+    # Instala as bibliotecas cu12 pelo pip e reinicia o script com elas no LD_LIBRARY_PATH.
+    import os
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "faster-whisper",
+                    "nvidia-cublas-cu12", "nvidia-cudnn-cu12==9.*"], check=True)
+    import nvidia.cublas.lib, nvidia.cudnn.lib
+    libs = [os.path.dirname(nvidia.cublas.lib.__file__), os.path.dirname(nvidia.cudnn.lib.__file__)]
+    env = dict(os.environ, CASO1_LIBS="1",
+               LD_LIBRARY_PATH=":".join(libs + [os.environ.get("LD_LIBRARY_PATH", "")]))
+    os.execve(sys.executable, [sys.executable] + sys.argv, env)
 ENTRADA.mkdir(parents=True, exist_ok=True)
 SAIDA.mkdir(parents=True, exist_ok=True)
 if not any(p.suffix.lower() in EXT for p in ENTRADA.iterdir()):
