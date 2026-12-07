@@ -19,7 +19,7 @@ if not __import__("os").environ.get("CASO1_LIBS"):
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "faster-whisper",
                     "nvidia-cublas-cu12", "nvidia-cudnn-cu12==9.*"], check=True)
     import nvidia.cublas.lib, nvidia.cudnn.lib
-    libs = [os.path.dirname(nvidia.cublas.lib.__file__), os.path.dirname(nvidia.cudnn.lib.__file__)]
+    libs = [list(nvidia.cublas.lib.__path__)[0], list(nvidia.cudnn.lib.__path__)[0]]
     env = dict(os.environ, CASO1_LIBS="1",
                LD_LIBRARY_PATH=":".join(libs + [os.environ.get("LD_LIBRARY_PATH", "")]))
     os.execve(sys.executable, [sys.executable] + sys.argv, env)
