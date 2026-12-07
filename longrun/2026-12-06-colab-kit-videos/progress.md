@@ -11,3 +11,4 @@
 - 2026-12-07 guia PT escrito (guia/index.html, padrão v2 a partir de espera-sem-voce, 2.210 palavras), imagens geradas (banner/grade EN-ES, quem-*, hero2 em geração). Falta: banner-grade PT, hero2, PLAYBOOK, README trilíngue, EN/ES, revisor, push.
 - 2026-12-07 kit: guia PT/EN/ES montados, README PT/EN/ES, PLAYBOOK, LICENSE, tools/conferir.sh ok; STORYBOARD.md escrito (parada para o Nei). Revisor do guia rodando. Falta: corrigir revisor, commit+push, Pages, portal.
 - 2026-12-07 revisor r1 reprovou (5): conta Colab Pro x plano, 200x600, privacidade com agente. Corrigido; casos renumerados. Commit 9440256 + .nojekyll pushados; Pages built, guia PT/EN/ES 200. Revisor r2 rodando. Falta: portal, storyboard para o Nei.
+- 2026-12-07 portal publicado: portal ed74121, inemabuscas cf4ae6c, inemapro 1874d9a (EN/ES em translated-courses id 10297). Revisor r2 aprovou 8. PARADA: storyboard para o Nei aprovar antes do HeyGen.
