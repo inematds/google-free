@@ -2,6 +2,16 @@
  "versao": 1,
  "videos": [
   {
+   "id": "FQvNPzAmAQc",
+   "tipo": "explicativo",
+   "formato": "16:9",
+   "idioma": "pt",
+   "titulo": "Seu plano já tem GPU: rode IA pesada sem comprar placa de vídeo, com o seu agente",
+   "data": "2026-12-18",
+   "canal": "",
+   "fonte": "auto"
+  },
+  {
    "id": "9NriQcq3LqY",
    "tipo": "short",
    "formato": "9:16",
