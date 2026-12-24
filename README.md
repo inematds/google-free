@@ -30,6 +30,23 @@ Leia o repositório https://github.com/inematds/google-free (o README e a pasta 
 
 **Custo medido:** os três casos, com erros e repetições, gastaram 1,25 das 600 unidades da conta (T4 ~1,32 unidade/h, L4 ~2,73/h no painel; a taxa muda com a procura). O Google não publica a taxa de cada placa.
 
+## O que vem no kit
+
+Este kit serve para rodar trabalho pesado de IA na placa de vídeo do Google Colab, com a ajuda do seu agente e sem comprar equipamento. Para isso, você recebe:
+
+**Os três trabalhos prontos**
+
+- **[Modelo de IA aberto e privado](casos/caso1_modelo_aberto.py)**: instala um modelo aberto na máquina do Colab, faz uma pergunta de teste e mede a velocidade da resposta.
+- **[Render do Blender](casos/caso2_blender.py)**: monta uma cafeteria 3D de exemplo, desenha os quadros na placa de vídeo e junta tudo num vídeo curto.
+- **[Transcrição em lote](casos/caso3_transcrever.py)**: lê uma pasta de áudios ou vídeos em português e cria uma legenda com tempos para cada arquivo.
+
+**O que vem junto**
+
+- **[Playbook passo a passo](PLAYBOOK.md)**: mostra como ligar o agente ao Colab, abrir a placa de vídeo, rodar um caso, guardar o resultado e desligar.
+- **[Pedido pronto para o agente](PLAYBOOK.md)**: orienta o agente a rodar o caso escolhido, explicar o resultado e lembrar você de desligar o ambiente.
+- **[Tabela de erros reais](PLAYBOOK.md)**: explica a causa e a correção de cinco problemas vistos nos testes, como placa esgotada e vídeo perdido.
+- **[Conferência do kit](tools/conferir.sh)**: confere no seu computador, com Python 3, se os três programas têm erro de escrita e se falta alguma página.
+
 ---
 
 ## O processo, do início ao fim

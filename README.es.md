@@ -30,6 +30,23 @@ Lee el repositorio https://github.com/inematds/google-free (el README y la carpe
 
 **Costo medido:** los tres casos, con errores y repeticiones, gastaron 1,25 de las 600 unidades de la cuenta (T4 ~1,32 unidades/h, L4 ~2,73/h en el panel; la tarifa cambia con la demanda). Google no publica la tarifa de cada tarjeta.
 
+## Qué incluye el kit
+
+Este kit te ayuda a ejecutar trabajo pesado de IA en la GPU de Google Colab con la ayuda de tu agente y sin comprar equipo. Para eso, recibes lo siguiente:
+
+**Los tres trabajos listos para ejecutar**
+
+- **[Modelo de IA abierto y privado](casos/caso1_modelo_aberto.py)**: instala un modelo abierto en la máquina de Colab, le hace una pregunta de prueba y mide la velocidad de respuesta.
+- **[Render de Blender](casos/caso2_blender.py)**: crea una cafetería 3D de ejemplo, renderiza cada fotograma en la GPU y los une en un video corto.
+- **[Transcripción por lotes](casos/caso3_transcrever.py)**: procesa una carpeta de audios o videos en portugués y genera un archivo de subtítulos con marcas de tiempo para cada archivo de origen.
+
+**Qué incluye el kit**
+
+- **[Guía paso a paso (en portugués)](PLAYBOOK.md)**: te muestra cómo conectar tu agente a Colab, elegir la GPU, ejecutar un caso, guardar el resultado y apagar el entorno.
+- **[Instrucciones listas para tu agente (en portugués)](PLAYBOOK.md)**: le pide a tu agente que ejecute el caso elegido, explique el resultado y te recuerde apagar el entorno.
+- **[Tabla de errores reales (en portugués)](PLAYBOOK.md)**: explica la causa y la solución de cinco problemas detectados en las pruebas, como quedarte sin acceso a la GPU o perder el video.
+- **[Verificación del kit](tools/conferir.sh)**: comprueba en tu computadora, con Python 3, si los tres programas tienen errores de sintaxis y si falta alguna página.
+
 ---
 
 ## El proceso, de principio a fin

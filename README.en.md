@@ -30,6 +30,23 @@ Read the repository https://github.com/inematds/google-free (the README and the 
 
 **Measured cost:** the three cases, including errors and retries, used 1.25 of the account's 600 units (T4 ~1.32 units/h, L4 ~2.73/h on the dashboard; the rate changes with demand). Google does not publish the rate for each GPU.
 
+## What’s in the kit
+
+This kit helps you run heavy AI work on Google Colab's GPU with your agent's help and without buying hardware. Here’s what you get:
+
+**Three ready-made jobs**
+
+- **[An open, private AI model](casos/caso1_modelo_aberto.py)**: installs an open model on the Colab machine, asks it a test question, and measures how fast it responds.
+- **[A Blender render](casos/caso2_blender.py)**: builds a sample 3D coffee shop, renders each frame on the GPU, and puts the frames together into a short video.
+- **[Batch transcription](casos/caso3_transcrever.py)**: takes a folder of Portuguese audio or video files and creates a timed subtitle file for each one.
+
+**What's included**
+
+- **[Step-by-step playbook (in Portuguese)](PLAYBOOK.md)**: shows you how to connect your agent to Colab, select a GPU, run a case, save the result, and shut down the runtime.
+- **[Ready-to-use prompt for your agent (in Portuguese)](PLAYBOOK.md)**: tells your agent to run the case you choose, explain the result, and remind you to shut down the runtime.
+- **[Table of errors found during testing (in Portuguese)](PLAYBOOK.md)**: explains what caused five problems found during testing and how to fix them, including running out of GPU resources and losing a video.
+- **[Kit check](tools/conferir.sh)**: uses Python 3 on your computer to check the three programs for syntax errors and see if any pages are missing.
+
 ---
 
 ## The process, start to finish
