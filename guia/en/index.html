@@ -611,6 +611,28 @@
 </div></section>
 
 <!-- ========== BEFORE INSTALLING ========== -->
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<p class="kicker">How much it costs</p>
+<h2>What’s free and what uses AI</h2>
+<p class="sub">The guide and the kit are free. The GPU uses the Colab units that come with the Google AI Pro or Ultra plan; there's also free Colab, with limits. You still need an AI agent, which uses your plan's limit. Check plan prices on the official site.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 AI</h3><p>The agent explains the job, connects Colab, runs the case, and adapts it to your files. This uses the agent plan's limit.</p></div>
+<div class="cu-c"><h3>⚙️ Software, no AI</h3><p>The connector and the check run on your computer. The three cases run on Colab's machine, with open programs and no charge per AI response.</p></div>
+<div class="cu-c"><h3>🔌 External service</h3><p>Google Colab: uses plan units while the GPU is on. The rate changes with the card and demand. The free tier has limits.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where to change the model</th></tr>
+<tr><td data-l="Step">Paste the ready-made request and choose the job</td><td data-l="Who does it">🧠 Your AI agent</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model">the model in the open session</td></tr>
+<tr><td data-l="Step">Connect the official Colab connector to the agent</td><td data-l="Who does it">⚙️ Connector on your computer</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">doesn't use a model</td></tr>
+<tr><td data-l="Step">Open the Colab notebook with a GPU</td><td data-l="Who does it">🙋 You, in the browser</td><td data-l="What it uses">Colab units</td><td data-l="Where to change the model">doesn't use a model</td></tr>
+<tr><td data-l="Step">Chat with an open, private model</td><td data-l="Who does it">🧠 Open model on Colab's GPU</td><td data-l="What it uses">Colab units</td><td data-l="Where to change the model"><code>MODELO</code> (1st argument of the program)</td></tr>
+<tr><td data-l="Step">Do the Blender render</td><td data-l="Who does it">⚙️ Blender on Colab's GPU</td><td data-l="What it uses">Colab units</td><td data-l="Where to change the model">doesn't use a model</td></tr>
+<tr><td data-l="Step">Transcribe a folder of audio files</td><td data-l="Who does it">🧠 Open transcription model on Colab's GPU</td><td data-l="What it uses">Colab units</td><td data-l="Where to change the model"><code>MODELO</code> (3rd argument of the program)</td></tr>
+<tr><td data-l="Step">Save the result and shut down the environment</td><td data-l="Who does it">🙋 You, in Colab</td><td data-l="What it uses">nothing after shutting down</td><td data-l="Where to change the model">doesn't use a model</td></tr>
+</table></div>
+<p class="cu-n">In the test on 12/07/2026, the three cases, with errors and retries, used 1.25 Colab units; leaving the environment on keeps using units.</p>
+</div></section>
+
 <section id="precisa"><div class="wrap">
   <p class="kicker">Before installing</p>
   <h2>What you need, and what the kit doesn't promise</h2>

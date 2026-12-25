@@ -30,6 +30,14 @@ Read the repository https://github.com/inematds/google-free (the README and the 
 
 **Measured cost:** the three cases, including errors and retries, used 1.25 of the account's 600 units (T4 ~1.32 units/h, L4 ~2.73/h on the dashboard; the rate changes with demand). Google does not publish the rate for each GPU.
 
+## How much it costs
+
+The guide and the kit are free. The GPU uses the Colab units that come with the Google AI Pro or Ultra plan; there's also free Colab, with limits. You still need an AI agent, which uses your plan's limit. Check plan prices on the official site.
+
+- **🧠 AI:** The agent explains the job, connects Colab, runs the case, and adapts it to your files. This uses the agent plan's limit.
+- **⚙️ Software, no AI:** The connector and the check run on your computer. The three cases run on Colab's machine, with open programs and no charge per AI response.
+- **🔌 External service:** Google Colab: uses plan units while the GPU is on. The rate changes with the card and demand. The free tier has limits.
+
 ## What’s in the kit
 
 This kit helps you run heavy AI work on Google Colab's GPU with your agent's help and without buying hardware. Here’s what you get:

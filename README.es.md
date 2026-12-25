@@ -30,6 +30,14 @@ Lee el repositorio https://github.com/inematds/google-free (el README y la carpe
 
 **Costo medido:** los tres casos, con errores y repeticiones, gastaron 1,25 de las 600 unidades de la cuenta (T4 ~1,32 unidades/h, L4 ~2,73/h en el panel; la tarifa cambia con la demanda). Google no publica la tarifa de cada tarjeta.
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos. La GPU gasta las unidades de Colab que vienen incluidas en el plan Google AI Pro o Ultra; también existe el Colab gratuito, con límites. Además necesitas un agente de IA, que gasta el límite de tu plan. Consulta el precio de los planes en el sitio oficial.
+
+- **🧠 IA:** El agente explica el trabajo, conecta Colab, ejecuta el caso y lo adapta a tus archivos. Esto gasta el límite del plan del agente.
+- **⚙️ Programa, sin IA:** El conector y la verificación se ejecutan en tu computadora. Los tres casos se ejecutan en la máquina de Colab, con programas abiertos y sin cobro por respuesta de IA.
+- **🔌 Servicio externo:** Google Colab: gasta unidades del plan mientras la GPU está encendida. La tasa cambia según la tarjeta y la demanda. El nivel gratuito tiene límites.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a ejecutar trabajo pesado de IA en la GPU de Google Colab con la ayuda de tu agente y sin comprar equipo. Para eso, recibes lo siguiente:
